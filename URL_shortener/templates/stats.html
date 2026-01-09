@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">URL Statistics</h4>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <h5>Short URL</h5>
+                    <div class="input-group">
+                        <input type="text" class="form-control" value="{{ short_url }}" readonly>
+                    </div>
+                    <a href="{{ short_url }}" class="btn btn-sm btn-primary mt-2" target="_blank">Visit URL</a>
+                </div>
+                
+                <div class="mb-3">
+                    <h5>Original URL</h5>
+                    <p class="text-break">{{ url.original_url }}</p>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h3 class="mb-0">{{ url.access_count }}</h3>
+                                <p class="mb-0">Total Clicks</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h3 class="mb-0">{{ url.created_at.strftime('%Y-%m-%d') }}</h3>
+                                <p class="mb-0">Creation Date</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h3 class="mb-0">{{ url.short_id|length }}</h3>
+                                <p class="mb-0">Short ID Length</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <a href="{{ url_for('index') }}" class="btn btn-primary">Back to Home</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
